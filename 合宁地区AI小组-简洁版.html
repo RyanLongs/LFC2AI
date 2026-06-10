@@ -1,0 +1,331 @@
+﻿<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>合宁地区AI小组</title>
+<style>
+:root {
+  --bg-deep:#060e18;--bg-navy:#0c1e34;--bg-mid:#122a48;
+  --blue:#1d5698;--blue-light:#3980d8;
+  --teal:#00b8a9;--teal-glow:#00e8d5;--cyan:#50dfc8;
+  --gold:#c8923a;--gold-light:#eac86e;--gold-warm:#f0d078;
+  --white:#f2f5f9;--gray:#8a9bb0;--gray-dark:#546678;
+  --glass:rgba(16,36,60,0.55);--glass-edge:rgba(255,255,255,0.06);--glass-hover:rgba(28,52,88,0.68);
+  --font-display:'PingFang SC','Microsoft YaHei','Hiragino Sans GB','Noto Sans SC',sans-serif;
+  --font-body:'PingFang SC','Microsoft YaHei','Hiragino Sans GB',sans-serif;
+  --shadow-md:0 8px 32px rgba(0,0,0,0.4),0 2px 8px rgba(0,0,0,0.2);
+  --shadow-lg:0 16px 48px rgba(0,0,0,0.5),0 4px 16px rgba(0,0,0,0.3);
+  --shadow-gold:0 0 34px rgba(200,146,58,.18),0 4px 16px rgba(200,146,58,.08);
+  --shadow-teal:0 0 28px rgba(0,184,169,.14);
+}
+*{margin:0;padding:0;box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{font-family:var(--font-body);background:var(--bg-deep);color:var(--white);-webkit-font-smoothing:antialiased;overflow-x:hidden}
+
+/* 背景光晕 */
+.ambient-glow{position:fixed;border-radius:50%;filter:blur(130px);opacity:.10;pointer-events:none}
+.ambient-glow.g1{width:650px;height:650px;background:var(--teal);top:-200px;left:-140px;animation:driftA 20s ease-in-out infinite}
+.ambient-glow.g2{width:550px;height:550px;background:var(--blue);bottom:-180px;right:-120px;animation:driftB 24s ease-in-out infinite}
+.ambient-glow.g3{width:380px;height:380px;background:var(--gold);top:45%;left:58%;animation:driftC 28s ease-in-out infinite;opacity:.05}
+@keyframes driftA{0%,100%{transform:translate(0,0)}33%{transform:translate(70px,50px)}66%{transform:translate(-40px,-30px)}}
+@keyframes driftB{0%,100%{transform:translate(0,0)}33%{transform:translate(-60px,35px)}66%{transform:translate(50px,-50px)}}
+@keyframes driftC{0%,100%{transform:translate(0,0)}50%{transform:translate(-50px,25px)}}
+@keyframes float{0%,100%{transform:translateY(0)}50%{transform:translateY(-8px)}}
+
+/* 导航栏 */
+.nav{position:sticky;top:0;z-index:100;background:rgba(6,14,24,.85);border-bottom:1px solid var(--glass-edge);backdrop-filter:blur(20px);padding:0 24px;height:56px;display:flex;align-items:center;justify-content:space-between}
+.nav-brand{font-size:15px;font-weight:700;color:var(--white);letter-spacing:.04em;flex-shrink:0}
+.nav-links{display:flex;gap:24px}
+.nav-link{font-size:13px;color:var(--gray);cursor:pointer;transition:color .3s;white-space:nowrap}
+.nav-link:hover{color:var(--teal-glow)}
+@media(max-width:600px){
+  .nav-links{display:none}
+  .nav-brand{font-size:13px}
+}
+
+/* Hero */
+.hero{text-align:center;padding:80px 24px 60px;position:relative}
+.hero-icon{font-size:52px;margin-bottom:18px;filter:drop-shadow(0 8px 28px rgba(0,184,169,.22));animation:float 4s ease-in-out infinite}
+.hero-title{font-family:var(--font-display);font-size:clamp(28px,5vw,52px);font-weight:800;letter-spacing:.04em;line-height:1.2;background:linear-gradient(135deg,var(--white) 0%,var(--cyan) 45%,var(--gold-light) 100%);-webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text;margin-bottom:16px}
+
+/* 板块通用 */
+.section{padding:48px 24px;max-width:900px;margin:0 auto}
+.section-label{font-size:11px;font-weight:700;letter-spacing:.2em;color:var(--teal);text-transform:uppercase;margin-bottom:8px;padding:4px 14px;border:1px solid rgba(0,184,169,.22);border-radius:20px;background:rgba(0,184,169,.05);display:inline-block;margin-bottom:20px}
+.section-title{font-family:var(--font-display);font-size:clamp(20px,3vw,34px);font-weight:700;margin-bottom:28px;background:linear-gradient(180deg,var(--white) 0%,#bac6d6 100%);-webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text;text-align:center}
+.section-title::after{content:'';display:block;width:48px;height:3px;margin:12px auto 0;border-radius:3px;background:linear-gradient(90deg,var(--teal),var(--gold))}
+.section-divider{width:100%;height:1px;background:linear-gradient(90deg,transparent,rgba(0,184,169,.2),rgba(200,146,58,.15),transparent);margin:0 auto;max-width:900px;border:none}
+
+/* 卡片网格 */
+.card-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:16px}
+.card-grid.two-col{grid-template-columns:repeat(2,1fr)}
+.card{background:var(--glass);border:1px solid var(--glass-edge);border-radius:16px;padding:28px 20px;text-align:center;backdrop-filter:blur(16px);cursor:pointer;transition:all .4s cubic-bezier(.22,1,.36,1)}
+.card:hover{transform:translateY(-4px);background:var(--glass-hover);border-color:rgba(0,184,169,.25);box-shadow:var(--shadow-md),var(--shadow-teal)}
+.card-icon{font-size:32px;margin-bottom:14px}
+.card-title{font-size:15px;font-weight:700;color:var(--white);margin-bottom:8px}
+.card-desc{font-size:13px;color:var(--gray);line-height:1.7}
+.card.highlight{border-color:rgba(200,146,58,.3);box-shadow:var(--shadow-gold)}
+.card.highlight .card-title{color:var(--gold-light)}
+
+/* 时间轴 */
+.timeline{position:relative;width:100%;max-width:700px;margin:0 auto;padding:28px 0 20px}
+.timeline-track{position:absolute;top:9px;left:0;right:0;height:3px;background:linear-gradient(90deg,var(--teal),rgba(200,146,58,.5),var(--teal));border-radius:2px;opacity:.5;z-index:0}
+.tl-row{display:flex;justify-content:space-between;position:relative;z-index:1}
+.tl-node{flex:1;display:flex;flex-direction:column;align-items:center}
+.tl-dot{width:18px;height:18px;border-radius:50%;background:var(--teal);border:3px solid var(--bg-deep);box-shadow:0 0 16px rgba(0,184,169,.5);flex-shrink:0;margin-bottom:10px}
+.tl-dot.active{width:22px;height:22px;background:var(--gold);box-shadow:0 0 24px rgba(200,146,58,.65);animation:dotPulse 2s ease-in-out infinite}
+@keyframes dotPulse{0%,100%{box-shadow:0 0 24px rgba(200,146,58,.6)}50%{box-shadow:0 0 40px rgba(200,146,58,.9)}}
+.tl-month{font-size:10px;color:var(--teal);font-weight:700;letter-spacing:.08em;margin-bottom:2px}
+.tl-date{font-size:12px;color:var(--gold);font-weight:700;margin-bottom:4px}
+.tl-label{font-size:12px;color:#c8d4e0;line-height:1.4;max-width:140px;text-align:center}
+
+/* 收获板块 */
+.benefit-card{background:var(--glass);border:1px solid var(--glass-edge);border-radius:16px;padding:28px 24px;backdrop-filter:blur(16px);transition:all .35s;text-align:center}
+.benefit-card:hover{transform:translateY(-3px);box-shadow:var(--shadow-md)}
+.benefit-icon{font-size:36px;margin-bottom:12px}
+.benefit-title{font-size:15px;font-weight:700;color:var(--gold-light);margin-bottom:10px}
+.benefit-list{list-style:none;padding:0}
+.benefit-list li{font-size:13px;color:#a0b0c0;line-height:1.8;padding-left:14px;position:relative}
+.benefit-list li::before{content:'';position:absolute;left:0;top:10px;width:4px;height:4px;border-radius:50%;background:var(--teal)}
+.benefit-list strong{color:var(--gold-warm)}
+.benefit-list .highlight-line{color:var(--gold-light);font-weight:700}
+
+/* 参与板块 */
+.join-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:16px;max-width:700px;margin:0 auto}
+.join-card{background:var(--glass);border:1px solid var(--glass-edge);border-radius:16px;padding:32px 24px;text-align:center;backdrop-filter:blur(16px);cursor:pointer;transition:all .4s cubic-bezier(.22,1,.36,1)}
+.join-card:hover{transform:translateY(-4px);border-color:rgba(0,184,169,.3);box-shadow:var(--shadow-md)}
+.join-card.special{border-color:rgba(200,146,58,.4);box-shadow:var(--shadow-gold)}
+.join-icon{font-size:40px;margin-bottom:14px;filter:drop-shadow(0 6px 18px rgba(0,184,169,.2));animation:float 4s ease-in-out infinite}
+.join-title{font-size:18px;font-weight:700;color:var(--white);margin-bottom:10px}
+.join-desc{font-size:13px;color:var(--gray);line-height:1.6}
+.join-btn{display:inline-block;margin-top:16px;padding:10px 24px;border-radius:24px;font-size:13px;font-weight:600;background:linear-gradient(135deg,rgba(0,184,169,.22),rgba(0,184,169,.1));border:1px solid rgba(0,184,169,.35);color:var(--teal-glow);box-shadow:0 0 20px rgba(0,184,169,.15);transition:all .3s}
+.join-card:hover .join-btn{background:linear-gradient(135deg,rgba(0,184,169,.32),rgba(0,184,169,.18));box-shadow:0 0 30px rgba(0,184,169,.28)}
+
+/* Modal */
+.modal-overlay{position:fixed;inset:0;background:rgba(6,14,24,.82);backdrop-filter:blur(8px);z-index:200;display:none;align-items:center;justify-content:center;padding:24px}
+.modal-overlay.active{display:flex}
+.modal-box{background:var(--bg-navy);border:1px solid var(--glass-edge);border-radius:24px;padding:36px 32px;max-width:520px;width:100%;backdrop-filter:blur(20px);box-shadow:var(--shadow-lg);position:relative;animation:modalIn .35s cubic-bezier(.22,1,.36,1)}
+@keyframes modalIn{from{opacity:0;transform:scale(.95) translateY(20px)}to{opacity:1;transform:scale(1) translateY(0)}}
+.modal-close{position:absolute;top:16px;right:20px;font-size:20px;color:var(--gray);cursor:pointer;transition:color .3s;background:none;border:none;line-height:1}
+.modal-close:hover{color:var(--white)}
+.modal-icon{font-size:40px;margin-bottom:16px;text-align:center}
+.modal-title{font-size:20px;font-weight:700;color:var(--white);margin-bottom:12px;text-align:center}
+.modal-content{font-size:14px;color:#a0b0c0;line-height:1.8;text-align:center}
+.modal-content strong{color:var(--teal-glow)}
+
+/* 底部 */
+.footer{text-align:center;padding:48px 24px 80px}
+.footer-icon{font-size:44px;margin-bottom:14px;animation:float 3.5s ease-in-out infinite}
+.footer-text{font-size:clamp(20px,3vw,36px);font-weight:800;line-height:1.4;background:linear-gradient(135deg,var(--teal-glow),var(--gold-light),var(--cyan));-webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text;margin-bottom:12px}
+.footer-sub{font-size:14px;color:var(--gray);letter-spacing:.05em}
+
+/* 手机端适配 */
+@media(max-width:768px){
+  .hero{padding:60px 16px 40px}
+  .card-grid{grid-template-columns:1fr}
+  .card-grid.two-col{grid-template-columns:1fr}
+  .join-grid{grid-template-columns:1fr}
+  /* 时间轴纵向 */
+  .timeline{padding:16px 0;gap:0}
+  .timeline-track{display:none}
+  .tl-row{flex-direction:column;gap:0;align-items:flex-start}
+  .tl-node{flex-direction:row;align-items:center;gap:14px;padding:10px 0}
+  .tl-dot{margin:0;flex-shrink:0}
+  .tl-label{text-align:left;max-width:100%}
+  .section{padding:36px 16px}
+  .modal-box{padding:28px 20px;margin:12px}
+}
+</style>
+</head>
+<body>
+<div class="ambient-glow g1"></div>
+<div class="ambient-glow g2"></div>
+<div class="ambient-glow g3"></div>
+
+<!-- 导航栏 -->
+<nav class="nav">
+  <div class="nav-brand">合宁AI小组</div>
+  <div class="nav-links">
+    <span class="nav-link" onclick="scrollToSection('section1')">核心目的</span>
+    <span class="nav-link" onclick="scrollToSection('section2')">核心收获</span>
+    <span class="nav-link" onclick="scrollToSection('section3')">如何参与</span>
+  </div>
+</nav>
+
+<!-- Hero -->
+<div class="hero">
+  <div class="hero-icon">🚀</div>
+  <h1 class="hero-title">合宁地区AI小组</h1>
+</div>
+
+<div class="section-divider"></div>
+
+<!-- 板块一：核心目的 -->
+<div class="section" id="section1">
+  <div class="section-label">核心目的</div>
+  <h2 class="section-title">地区AI小组全景图</h2>
+
+  <h3 style="font-size:14px;color:var(--teal);font-weight:700;letter-spacing:.1em;text-transform:uppercase;margin-bottom:14px;padding-left:4px">1. 核心目标</h3>
+  <div class="card-grid" style="margin-bottom:32px">
+    <div class="card" onclick="openModal('赋能思考','💡','挖掘业务痛点，将业务场景转译为AI需求，输出<strong>3-5个可落地的AI主题任务包</strong>，优化流程，提升效率')">
+      <div class="card-icon">💡</div>
+      <div class="card-title">赋能思考</div>
+      <div class="card-desc">挖掘业务痛点，转译为AI需求，输出3-5个可落地的AI主题任务包</div>
+    </div>
+    <div class="card" onclick="openModal('沉淀资产','📦','PMO组建小组，完成产品落地开发，形成<strong>成熟的、适用于龙湖合宁商业场景的Skill库</strong>')">
+      <div class="card-icon">📦</div>
+      <div class="card-title">沉淀资产</div>
+      <div class="card-desc">PMO组建小组，完成产品落地开发，形成地区特色Skill库</div>
+    </div>
+    <div class="card" onclick="openModal('持续迭代','🔄','鼓励全员在成熟Skill基础上调整创新，<strong>实现持续优化</strong>，让AI能力不断进化')">
+      <div class="card-icon">🔄</div>
+      <div class="card-title">持续迭代</div>
+      <div class="card-desc">鼓励全员调整创新，实现持续优化，AI能力不断进化</div>
+    </div>
+  </div>
+
+  <h3 style="font-size:14px;color:var(--teal);font-weight:700;letter-spacing:.1em;text-transform:uppercase;margin-bottom:14px;padding-left:4px">2. 小组构成</h3>
+  <div class="card-grid two-col" style="margin-bottom:32px">
+    <div class="card highlight" onclick="openModal('PMO（组长）','🎯','<strong>结合业务痛点/构思/需求</strong>，把握产品开发方向（实用性&落地性）<br><br>负责统筹协调，确保AI专题任务包真正解决业务核心问题')">
+      <div class="card-icon">🎯</div>
+      <div class="card-title">PMO（组长）</div>
+      <div class="card-desc">结合业务痛点/构思/需求，把握产品开发方向（实用性&落地性）</div>
+    </div>
+    <div class="card" onclick="openModal('组员','⚡','<strong>建议校招生/仕2尽量参与</strong><br><br>开发落地Skill产品，提效业务<br><br>与PMO紧密协作，深入理解业务场景，积累AI实战经验')">
+      <div class="card-icon">⚡</div>
+      <div class="card-title">组员</div>
+      <div class="card-desc">建议校招生/仕2尽量参与，开发落地Skill产品，提效业务</div>
+    </div>
+  </div>
+
+  <h3 style="font-size:14px;color:var(--teal);font-weight:700;letter-spacing:.1em;text-transform:uppercase;margin-bottom:18px;padding-left:4px">3. 时间节点</h3>
+  <div class="timeline">
+    <div class="timeline-track"></div>
+    <div class="tl-row">
+      <div class="tl-node">
+        <div class="tl-dot"></div>
+        <div class="tl-month">6月</div>
+        <div class="tl-date">6.14</div>
+        <div class="tl-label">完成3-5个可落地<br>AI主题任务包清单</div>
+      </div>
+      <div class="tl-node">
+        <div class="tl-dot active"></div>
+        <div class="tl-month">6-7月</div>
+        <div class="tl-date">4周开发</div>
+        <div class="tl-label">每双周地区回顾<br>PMO交叉交流</div>
+      </div>
+      <div class="tl-node">
+        <div class="tl-dot"></div>
+        <div class="tl-month">7月</div>
+        <div class="tl-date">7.17</div>
+        <div class="tl-label">地区Skill产品出街</div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<div class="section-divider"></div>
+
+<!-- 板块二：核心收获 -->
+<div class="section" id="section2">
+  <div class="section-label">核心收获</div>
+  <h2 class="section-title">能收获什么</h2>
+
+  <div class="card-grid">
+    <div class="benefit-card">
+      <div class="benefit-icon">💎</div>
+      <div class="benefit-title">珑珠激励</div>
+      <ul class="benefit-list">
+        <li>学习心得/创新成果分享全员群</li>
+        <li>累计获赞最多，奖励<strong>200元</strong></li>
+        <li class="highlight-line">大赛奖励</li>
+        <li>🥇 第一名 <strong>800元</strong></li>
+        <li>🥈 第二名 <strong>600元</strong></li>
+        <li>🥉 第三名 <strong>400元</strong></li>
+      </ul>
+    </div>
+    <div class="benefit-card">
+      <div class="benefit-icon">🤝</div>
+      <div class="benefit-title">与PMO深度合作</div>
+      <ul class="benefit-list">
+        <li>深入理解业务逻辑</li>
+        <li>与PMO一起探寻<strong>核心痛点</strong></li>
+        <li>从需求挖掘到产品落地的<strong>全链路参与</strong></li>
+        <li>加速个人成长与专业积累</li>
+      </ul>
+    </div>
+    <div class="benefit-card">
+      <div class="benefit-icon">⚡</div>
+      <div class="benefit-title">与时俱进的AI能力</div>
+      <ul class="benefit-list">
+        <li>掌握<strong>AI Agent</strong>应用技能</li>
+        <li>沉淀<strong>Skill开发</strong>实战经验</li>
+        <li>形成可复用的AI解决方案</li>
+        <li>成为业务+技术的<strong>复合型人才</strong></li>
+      </ul>
+    </div>
+  </div>
+</div>
+
+<div class="section-divider"></div>
+
+<!-- 板块三：如何参与 -->
+<div class="section" id="section3">
+  <div class="section-label">如何参与</div>
+  <h2 class="section-title">期待您的加入</h2>
+
+  <div class="join-grid">
+    <div class="join-card" onclick="openModal('联系HRBP王龙卓','📱','有任何想法、痛点或AI应用需求，欢迎随时联系HRBP王龙卓<br><br>我们一起探讨，将业务需求转化为可落地的AI解决方案')">
+      <div class="join-icon">📱</div>
+      <div class="join-title">联系HRBP王龙卓</div>
+      <div class="join-desc">有任何想法、痛点或AI应用需求，欢迎随时联系</div>
+      <div class="join-btn">💬 立即联系</div>
+    </div>
+    <div class="join-card special" onclick="window.open('https://idoc.longfor.com/word/wZuvYSYuZhrNdM6iGM6oL1QhV2u7','_blank')">
+      <div class="join-icon">📋</div>
+      <div class="join-title">快来一起大胆许愿！</div>
+      <div class="join-desc">告诉我们您的业务痛点<br>一起完善AI专题池</div>
+      <div class="join-btn">📝 立即许愿</div>
+    </div>
+  </div>
+</div>
+
+<!-- 底部 -->
+<div class="footer">
+  <div class="footer-icon">🚀</div>
+  <div class="footer-text">让AI赋能业务<br>共创合宁未来</div>
+  <div class="footer-sub">合宁地区AI小组 · 期待您的参与</div>
+</div>
+
+<!-- Modal -->
+<div class="modal-overlay" id="modalOverlay" onclick="closeModal(event)">
+  <div class="modal-box" onclick="event.stopPropagation()">
+    <button class="modal-close" onclick="closeModalDirect()">✕</button>
+    <div class="modal-icon" id="modalIcon"></div>
+    <div class="modal-title" id="modalTitle"></div>
+    <div class="modal-content" id="modalContent"></div>
+  </div>
+</div>
+
+<script>
+function scrollToSection(id){
+  document.getElementById(id).scrollIntoView({behavior:'smooth',block:'start'});
+}
+function openModal(title,icon,content){
+  document.getElementById('modalIcon').textContent=icon;
+  document.getElementById('modalTitle').textContent=title;
+  document.getElementById('modalContent').innerHTML=content;
+  document.getElementById('modalOverlay').classList.add('active');
+  document.body.style.overflow='hidden';
+}
+function closeModal(e){
+  if(e.target===document.getElementById('modalOverlay'))closeModalDirect();
+}
+function closeModalDirect(){
+  document.getElementById('modalOverlay').classList.remove('active');
+  document.body.style.overflow='';
+}
+document.addEventListener('keydown',e=>{if(e.key==='Escape')closeModalDirect()});
+</script>
+</body>
+</html>
